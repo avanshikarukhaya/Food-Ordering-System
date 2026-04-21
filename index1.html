@@ -1,0 +1,127 @@
+<!--Technical Trainig Project- app1.py, templates-> index1.html, process.html, bill.html-->
+<!--Run-> pip install flask -> python app1.py -> http://127.0.0.1:5000/ -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #ff4b2b;
+            color: white;
+            padding: 20px;
+            font-size: 28px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #218838;
+        }
+
+        .process-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .process-btn:hover {
+            background: #0056b3;
+        }
+
+        .bill-btn {
+            background: #ff9800;
+            color: white;
+        }
+
+        .bill-btn:hover {
+            background: #e68900;
+        }
+
+        .links {
+            margin-top: 20px;
+        }
+
+        .links a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Food Ordering System
+</div>
+
+<div class="container">
+    <h2>Select Your Food</h2>
+
+    <form method="POST">
+        <select name="item">
+            {% for item in menu %}
+            <option value="{{item}}">{{item.title()}} - ₹{{menu[item]}}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="add-btn">Add to Order</button>
+    </form>
+
+    <div class="links">
+        <a href="/process">
+            <button class="process-btn">Process Orders</button>
+        </a>
+
+        <a href="/bill">
+            <button class="bill-btn">Generate Bill</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

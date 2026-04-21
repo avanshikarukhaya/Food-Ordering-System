@@ -1,0 +1,94 @@
+<!--Technical Trainig Project- app1.py, templates-> index1.html, process.html, bill.html-->
+<!--Run-> pip install flask -> python app1.py -> http://127.0.0.1:5000/-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing Orders</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            background: #ffffff;
+            color: #333;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .status {
+            text-align: right;
+            font-size: 14px;
+            color: #28a745;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 16px;
+            color: #777;
+        }
+
+        .back-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #0097a7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Order Processing</h2>
+
+    {% if processed %}
+        {% for item in processed %}
+        <div class="item">
+            <span>{{item.title()}}</span>
+            <span class="status">Processed</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No orders processed</p>
+    {% endif %}
+
+    <a href="/" class="back-btn">Back to Menu</a>
+</div>
+
+</body>
+</html>
